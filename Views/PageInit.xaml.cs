@@ -41,17 +41,18 @@ public partial class PageInit : ContentPage
             Foto = await ImageBase64()
         };
 
-        if(App.Database.GuardarPersona(persona)>0)
+        if (await App.Database.GuardarPersona(persona) > 0)
         {
             await DisplayAlert("Aviso", "Persona Ingresada con exito", "OK");
         }
         else
         {
             await DisplayAlert("Aviso", "Datos no Registrados", "OK");
-
         }
 
         var pagina = new Views.PageListPersonas();
+        await Navigation.PushAsync(pagina);
+
     }
 
     private async void btnfoto_Clicked(object sender, EventArgs e)
@@ -68,7 +69,7 @@ public partial class PageInit : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Error", $"No se ;puedo capturar imagen {ex.Message}", "OK");
+            await DisplayAlert("Error", $"No se puedo capturar imagen {ex.Message}", "OK");
         }
 
     }
